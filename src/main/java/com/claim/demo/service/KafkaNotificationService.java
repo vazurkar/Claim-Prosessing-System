@@ -1,19 +1,23 @@
 package com.claim.demo.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 
 import com.claim.demo.dto.ClaimStatusUpdateMessage;
 import com.claim.demo.dto.NotificationDTO;
+import org.springframework.stereotype.Service;
 
+@Service
 public class KafkaNotificationService {
 	
     
     private static final String CLAIM_STATUS_TOPIC = "claim-status-updates";
 
     @Autowired
-    private KafkaTemplate<String, Object> kafkaTemplate;
+    @Qualifier("claimStatusKafkaTemplate")
+    private KafkaTemplate<String, ClaimStatusUpdateMessage> kafkaTemplate;
 
     public void sendClaimStatusUpdate(Long claimId, String newStatus, String userEmail) {
         ClaimStatusUpdateMessage message = new ClaimStatusUpdateMessage(claimId, newStatus, userEmail);

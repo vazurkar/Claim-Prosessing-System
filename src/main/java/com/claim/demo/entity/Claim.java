@@ -43,7 +43,14 @@ public class Claim {
     @Column
     private Date lastUpdated;
 
-    // Getters and setters omitted for brevity
+    public String getStatus() {
+        return claimStatus;
+    }
+
+    public void setStatus(String status) {
+        this.claimStatus = claimStatus;
+    }
+// Getters and setters omitted for brevity
     
     // Getters and setters
     

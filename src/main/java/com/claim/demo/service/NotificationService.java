@@ -3,6 +3,7 @@ package com.claim.demo.service;
 import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,7 @@ import com.claim.demo.dto.NotificationDTO;
 @Service
 public class NotificationService {
     @Autowired
+    @Qualifier("notificationKafkaTemplate")
     private KafkaTemplate<String, NotificationDTO> kafkaTemplate;
 
     private static final String NOTIFICATION_TOPIC = "user-notifications";

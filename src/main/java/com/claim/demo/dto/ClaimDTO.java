@@ -16,7 +16,7 @@ public class ClaimDTO {
 
     public ClaimDTO() {}
 
-    public ClaimDTO(Long claimId, Long userId, Date claimDate, Double claimAmount, String claimType, String claimStatus, Date lastUpdated) {
+    public ClaimDTO(Long claimId,String emailId, Long userId, Date claimDate, Double claimAmount, String claimType, String claimStatus, Date lastUpdated) {
         this.claimId = claimId;
         this.userId = userId;
         this.claimDate = claimDate;
@@ -24,11 +24,17 @@ public class ClaimDTO {
         this.claimType = claimType;
         this.claimStatus = claimStatus;
         this.lastUpdated = lastUpdated;
+        this.emailId = emailId;
     }
 
     // Getters and setters omitted for brevity
     
     // Getters
+
+    public void setEmailId(String emailId) {
+        this.emailId = emailId;
+    }
+
     public Long getClaimId() {
         return claimId;
     }

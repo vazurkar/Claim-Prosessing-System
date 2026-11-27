@@ -1,5 +1,7 @@
 package com.claim.demo.service;
 
+import com.claim.demo.entity.User;
+import com.claim.demo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.apache.logging.log4j.LogManager;
@@ -21,6 +23,9 @@ public class ClaimService {
 
 	@Autowired
 	private ClaimRepository claimRepository;
+
+	@Autowired
+	private UserRepository userRepository;
 
 	@Autowired
 	private KafkaNotificationService kafkaNotificationService;
@@ -61,8 +66,16 @@ public class ClaimService {
 
 	@Transactional
 	public ClaimDTO submitClaim(Claim claim) {
+
+		User user = userRepository.findByEmail(claim.getEmailId());
+
+		if (user == null) {
+			throw new RuntimeException("User not found");
+		}
+		claim.setUser(user);
 		claim.setClaimStatus("Submitted");
 		claim.setClaimDate(new Date());
+		claim.setLastUpdated(new Date());
 		return convertToDTO(claimRepository.save(claim));
 	}
 
@@ -92,12 +105,12 @@ public class ClaimService {
 
 	@Transactional(readOnly = true)
 	public List<ClaimDTO> findClaimsByUserId(Long userId) {
-		List<Claim> claims = claimRepository.findByUserId(userId);
+		List<Claim> claims = claimRepository.findByUser_UserId(userId);
 		return claims.stream().map(this::convertToDTO).collect(Collectors.toList());
 	}
 
 	public ClaimDTO convertToDTO(Claim claim) {
-		return new ClaimDTO(claim.getClaimId(), claim.getUser() != null ? claim.getUser().getUserId() : null,
+		return new ClaimDTO(claim.getClaimId(), claim.getEmailId(), claim.getUser() != null ? claim.getUser().getUserId() : null,
 				claim.getClaimDate(), claim.getClaimAmount(), claim.getClaimType(), claim.getClaimStatus(),
 				claim.getLastUpdated());
 	}
@@ -105,7 +118,7 @@ public class ClaimService {
 	public List<Claim> findClaimsNeedingUpdate() {
 		// Fetch claims based on specific criteria, e.g., status is 'Pending' and last
 		// updated > 24 hours ago
-		return claimRepository.findClaimsByStatusAndLastUpdatedBefore("Pending",
+		return claimRepository.findClaimsByClaimStatusAndLastUpdatedBefore("Pending",
 				new Date(System.currentTimeMillis() - 86400000));
 	}
 

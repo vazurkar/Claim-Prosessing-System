@@ -60,7 +60,10 @@ public class KafkaConsumerConfig {
      * Processes each message to perform business operations, like sending an email notification.
      * @param message the ClaimStatusUpdateMessage from Kafka.
      */
-    @KafkaListener(topics = "claim-updates", groupId = "group_id")
+    @KafkaListener(
+            topics = "claim-status-updates",
+            groupId = "claim-notification-group"
+    )
     public void handleClaimStatusUpdate(ClaimStatusUpdateMessage message) {
         // Example email sending function call
         emailService.sendEmail(message.getUserEmail(), "Claim Status Update",

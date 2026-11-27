@@ -9,10 +9,10 @@ import com.claim.demo.dto.ClaimDTO;
 import com.claim.demo.entity.Claim;
 
 public interface ClaimRepository extends JpaRepository<Claim, Long> {
-    List<Claim> findByUserId(Long userId);
+    List<Claim> findByUser_UserId(Long userId);
 
 	Claim save(Claim claim);
 	
-    List<Claim> findClaimsByStatusAndLastUpdatedBefore(String status, Date lastUpdated);
+    List<Claim> findClaimsByClaimStatusAndLastUpdatedBefore(String status, Date lastUpdated);
 
 }
